@@ -81,7 +81,7 @@ scheduler set itself, follows the plan. Preset `none` is a manual change. Frost 
 
 ```bash
 uv venv -p 3.14 .venv
-uv pip install -p .venv/bin/python pytest-homeassistant-custom-component
+uv pip install -p .venv/bin/python -r requirements_test.txt
 .venv/bin/python -m pytest
 ```
 

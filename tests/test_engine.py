@@ -17,6 +17,7 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.preset_schedule.const import DOMAIN
+from custom_components.preset_schedule.panel import async_register_static_path
 
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 PRESETS = ["none", "frost", "eco", "comfort", "boost"]
@@ -291,11 +292,22 @@ async def test_presence_away_and_back(
     assert {preset for _, preset in fake.calls} == {"eco"}
 
 
+async def ws_client(hass: HomeAssistant, hass_ws_client):
+    """Websocket client, after the panel's dependencies are set up.
+
+    The test client starts the HTTP server and freezes its routes; Home Assistant's
+    own server allows routes after start, so this is only needed in tests.
+    """
+    assert await async_setup_component(hass, "panel_custom", {})
+    await async_register_static_path(hass)
+    return await hass_ws_client(hass)
+
+
 async def test_dry_run_then_control_on(
     hass: HomeAssistant, hass_storage, fake, freezer: FrozenDateTimeFactory, hass_ws_client
 ) -> None:
     # Log in before moving the clock, or the token is not valid yet.
-    client = await hass_ws_client(hass)
+    client = await ws_client(hass, hass_ws_client)
     freezer.move_to("2026-12-14 12:00:00+01:00")
     all_eco(fake)
     await setup(hass, hass_storage, active=False)
@@ -339,7 +351,7 @@ async def test_zone_switch_off_leaves_zone_alone(
 async def test_websocket_edit_and_import(
     hass: HomeAssistant, hass_storage, fake, freezer: FrozenDateTimeFactory, hass_ws_client
 ) -> None:
-    client = await hass_ws_client(hass)
+    client = await ws_client(hass, hass_ws_client)
     freezer.move_to("2026-12-14 12:00:00+01:00")
     all_eco(fake)
     fake.set("climate.office", "eco")

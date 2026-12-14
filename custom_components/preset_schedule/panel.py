@@ -26,14 +26,19 @@ def _file_hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 
-async def async_register_panel(hass: HomeAssistant) -> None:
-    """Serve the panel script and add the panel to the sidebar."""
+async def async_register_static_path(hass: HomeAssistant) -> None:
+    """Serve the panel script."""
     # Static routes cannot be removed again, so register them only once.
     if not hass.data.get(_STATIC_REGISTERED):
         await hass.http.async_register_static_paths(
             [StaticPathConfig(STATIC_URL, str(FRONTEND_DIR), cache_headers=False)]
         )
         hass.data[_STATIC_REGISTERED] = True
+
+
+async def async_register_panel(hass: HomeAssistant) -> None:
+    """Serve the panel script and add the panel to the sidebar."""
+    await async_register_static_path(hass)
     # A content hash in the URL makes browsers load a new script after updates.
     version = await hass.async_add_executor_job(_file_hash, FRONTEND_DIR / PANEL_FILENAME)
     sidebar_title = "Heizplan" if hass.config.language == "de" else "Heating schedule"
