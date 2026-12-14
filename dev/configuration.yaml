@@ -1,0 +1,57 @@
+# Local Home Assistant for trying the panel. Copied to dev/config by dev/run.sh.
+homeassistant:
+  name: Dev
+  time_zone: Europe/Berlin
+  country: DE
+  language: de
+  unit_system: metric
+  latitude: 52.5
+  longitude: 13.4
+  elevation: 0
+  auth_providers:
+    - type: trusted_networks
+      trusted_networks: [127.0.0.1/32, "::1/128"]
+      allow_bypass_login: true
+    - type: homeassistant
+http:
+  server_port: 8124
+frontend:
+config:
+logger:
+  default: warning
+  logs:
+    custom_components.preset_schedule: debug
+climate:
+  - platform: fake_vtherm
+person:
+  - name: Person A
+    id: person_a
+  - name: Person B
+    id: person_b
+schedule:
+  heating_living_area:
+    name: Heizplan Living area
+    icon: mdi:sofa
+    monday: &living [{from: "07:30:00", to: "22:30:00"}]
+    tuesday: *living
+    wednesday: *living
+    thursday: *living
+    friday: *living
+    saturday: *living
+    sunday: *living
+  heating_bathrooms:
+    name: Heizplan Bathrooms
+    monday: &bath [{from: "05:30:00", to: "08:00:00"}, {from: "19:00:00", to: "21:30:00"}]
+    tuesday: *bath
+    wednesday: *bath
+    thursday: *bath
+    friday: *bath
+    saturday: &bathwe [{from: "07:00:00", to: "10:00:00"}, {from: "19:00:00", to: "21:30:00"}]
+    sunday: *bathwe
+  heating_boost_morning:
+    name: Heizplan Boost morning
+    monday: &boost [{from: "05:30:00", to: "08:00:00"}]
+    tuesday: *boost
+    wednesday: *boost
+    thursday: *boost
+    friday: *boost

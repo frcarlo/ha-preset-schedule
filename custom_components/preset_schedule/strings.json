@@ -1,0 +1,90 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Preset Heating Schedule",
+        "description": "Weekly plans that switch thermostat presets per zone. Zones and plans are set up in the Heating schedule panel."
+      }
+    },
+    "abort": {
+      "already_configured": "Preset Heating Schedule is already set up.",
+      "single_instance_allowed": "Preset Heating Schedule is already set up."
+    }
+  },
+  "entity": {
+    "button": {
+      "resume": {
+        "name": "Back to schedule"
+      }
+    },
+    "select": {
+      "presence_mode": {
+        "name": "Presence mode",
+        "state": {
+          "auto": "Automatic",
+          "home": "Home",
+          "away": "Away"
+        }
+      }
+    },
+    "sensor": {
+      "presence": {
+        "name": "Presence",
+        "state": {
+          "home": "Home",
+          "away": "Away"
+        }
+      },
+      "preset": {
+        "name": "Preset",
+        "state": {
+          "frost": "Frost protection",
+          "eco": "Eco",
+          "comfort": "Comfort",
+          "boost": "Boost"
+        }
+      }
+    },
+    "switch": {
+      "control": {
+        "name": "Control thermostats"
+      },
+      "boost": {
+        "name": "Boost window"
+      },
+      "schedule": {
+        "name": "Schedule"
+      }
+    }
+  },
+  "services": {
+    "resume": {
+      "name": "Back to schedule",
+      "description": "Sets thermostats back to the plan and ends manual changes. Without zone or thermostat it applies to all zones.",
+      "fields": {
+        "zone_id": {
+          "name": "Zone",
+          "description": "ID of the zone."
+        },
+        "entity_id": {
+          "name": "Thermostat",
+          "description": "A single thermostat of a zone."
+        }
+      }
+    },
+    "import_schedules": {
+      "name": "Import schedule helpers",
+      "description": "Creates or updates zones from schedule helpers: inside a block comfort, outside eco. Optionally takes the boost window from another schedule helper.",
+      "fields": {
+        "zones": {
+          "name": "Zones",
+          "description": "List of objects with schedule, and optionally name, icon, thermostats and boost."
+        },
+        "boost_schedule": {
+          "name": "Boost schedule",
+          "description": "Schedule helper whose blocks become the boost window."
+        }
+      }
+    }
+  }
+}

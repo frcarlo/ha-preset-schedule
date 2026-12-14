@@ -1,0 +1,15 @@
+{
+  "domain": "preset_schedule",
+  "name": "Preset Heating Schedule",
+  "after_dependencies": ["person", "schedule"],
+  "codeowners": ["@frcarlo"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
+  "documentation": "https://github.com/frcarlo/ha-preset-schedule",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/frcarlo/ha-preset-schedule/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

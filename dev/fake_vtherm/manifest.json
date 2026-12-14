@@ -1,0 +1,8 @@
+{
+  "domain": "fake_vtherm",
+  "name": "Fake VTherm (dev only)",
+  "codeowners": [],
+  "documentation": "https://example.invalid",
+  "iot_class": "local_push",
+  "version": "0.0.1"
+}

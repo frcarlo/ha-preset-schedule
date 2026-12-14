@@ -1,0 +1,21 @@
+resume:
+  fields:
+    zone_id:
+      example: living_area
+      selector:
+        text:
+    entity_id:
+      selector:
+        entity:
+          domain: climate
+import_schedules:
+  fields:
+    zones:
+      required: true
+      example: '[{"schedule": "schedule.heating_living_area", "name": "Living area", "thermostats": ["climate.living_room"], "boost": true}]'
+      selector:
+        object:
+    boost_schedule:
+      selector:
+        entity:
+          domain: schedule

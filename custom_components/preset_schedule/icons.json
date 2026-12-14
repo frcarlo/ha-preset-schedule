@@ -1,0 +1,22 @@
+{
+  "entity": {
+    "button": { "resume": { "default": "mdi:calendar-sync" } },
+    "select": { "presence_mode": { "default": "mdi:home-account" } },
+    "sensor": {
+      "presence": { "default": "mdi:home-account", "state": { "away": "mdi:home-export-outline" } },
+      "preset": {
+        "default": "mdi:radiator",
+        "state": { "frost": "mdi:snowflake", "eco": "mdi:leaf", "comfort": "mdi:sofa", "boost": "mdi:rocket-launch" }
+      }
+    },
+    "switch": {
+      "control": { "default": "mdi:radiator" },
+      "boost": { "default": "mdi:rocket-launch" },
+      "schedule": { "default": "mdi:calendar-clock" }
+    }
+  },
+  "services": {
+    "resume": { "service": "mdi:calendar-sync" },
+    "import_schedules": { "service": "mdi:import" }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Preset Heating Schedule",
+        "description": "Wochenpläne, die je Zone die Presets der Thermostate schalten. Zonen und Pläne richtest du im Panel „Heizplan“ ein."
+      }
+    },
+    "abort": {
+      "already_configured": "Preset Heating Schedule ist schon eingerichtet.",
+      "single_instance_allowed": "Preset Heating Schedule ist schon eingerichtet."
+    }
+  },
+  "entity": {
+    "button": {
+      "resume": {
+        "name": "Zum Plan zurück"
+      }
+    },
+    "select": {
+      "presence_mode": {
+        "name": "Anwesenheitsmodus",
+        "state": {
+          "auto": "Automatisch",
+          "home": "Zuhause",
+          "away": "Abwesend"
+        }
+      }
+    },
+    "sensor": {
+      "presence": {
+        "name": "Anwesenheit",
+        "state": {
+          "home": "Zuhause",
+          "away": "Abwesend"
+        }
+      },
+      "preset": {
+        "name": "Preset",
+        "state": {
+          "frost": "Frostschutz",
+          "eco": "Eco",
+          "comfort": "Komfort",
+          "boost": "Boost"
+        }
+      }
+    },
+    "switch": {
+      "control": {
+        "name": "Thermostate steuern"
+      },
+      "boost": {
+        "name": "Boost-Fenster"
+      },
+      "schedule": {
+        "name": "Zeitplan"
+      }
+    }
+  },
+  "services": {
+    "resume": {
+      "name": "Zum Plan zurück",
+      "description": "Setzt die Thermostate auf den Plan zurück und beendet manuelle Änderungen. Ohne Zone oder Thermostat gilt es für alle Zonen.",
+      "fields": {
+        "zone_id": {
+          "name": "Zone",
+          "description": "ID der Zone."
+        },
+        "entity_id": {
+          "name": "Thermostat",
+          "description": "Ein einzelnes Thermostat einer Zone."
+        }
+      }
+    },
+    "import_schedules": {
+      "name": "Zeitplan-Helfer übernehmen",
+      "description": "Legt Zonen aus Zeitplan-Helfern an oder aktualisiert sie: im Block Komfort, sonst Eco. Optional wird das Boost-Fenster aus einem weiteren Zeitplan-Helfer übernommen.",
+      "fields": {
+        "zones": {
+          "name": "Zonen",
+          "description": "Liste von Objekten mit schedule und optional name, icon, thermostats und boost."
+        },
+        "boost_schedule": {
+          "name": "Boost-Zeitplan",
+          "description": "Zeitplan-Helfer, dessen Blöcke das Boost-Fenster werden."
+        }
+      }
+    }
+  }
+}
