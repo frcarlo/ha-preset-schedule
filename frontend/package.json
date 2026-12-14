@@ -1,0 +1,16 @@
+{
+  "name": "preset-schedule-panel",
+  "private": true,
+  "description": "Sidebar panel of the Preset Heating Schedule integration, built with Lit",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/panel.js --bundle --format=esm --target=es2021 --minify --legal-comments=none --outfile=../custom_components/preset_schedule/frontend/preset-schedule-panel.js",
+    "watch": "npm run build -- --watch"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

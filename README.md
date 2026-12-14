@@ -85,6 +85,17 @@ uv pip install -p .venv/bin/python pytest-homeassistant-custom-component
 .venv/bin/python -m pytest
 ```
 
+The sidebar panel is built with [Lit](https://lit.dev). Its sources are in `frontend/src` (one module per component:
+panel, zone card, week, dialog frame and the day, zone, settings and import editors). esbuild bundles them into
+`custom_components/preset_schedule/frontend/preset-schedule-panel.js`, which is committed so HACS installs work
+without a build. After changing the sources, rebuild and commit the bundle too; CI checks that it is up to date.
+
+```bash
+cd frontend
+npm ci
+npm run build   # or: npm run watch
+```
+
 `dev/run.sh` starts a local Home Assistant on <http://localhost:8124> with the integration and fake VTherm-like
 thermostats (`dev/fake_vtherm`), with login bypassed for 127.0.0.1. It needs a few more packages in the venv
 (`home-assistant-frontend`, `pyspeex-noise`, `pymicro-vad`, `hassil`, `home-assistant-intents`, in the versions of
